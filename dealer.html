@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dealer Program — Cowles Custom</title>
+<meta name="description" content="Wholesale pricing and dealer support for shops, retailers and distributors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="dealer">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Dealer Program</div>
+    <h1>Cowles Custom Dealer Program</h1>
+    <p class="sub">Stock the trim line your customers ask for — with margins that make sense.</p>
+  </div>
+</section>
+<div class="wrap content">
+  <h2>Built for Shops, Dealers &amp; Distributors</h2>
+  <p>Body shops, restylers, RV service centers, and parts retailers: the dealer program gets you wholesale pricing, display-ready packaging, and a product line with decades of name recognition behind it.</p>
+  <div class="stat-row">
+    <div class="stat"><b>Tiered</b><small>Wholesale Pricing</small></div>
+    <div class="stat"><b>Fast</b><small>Restock Shipping</small></div>
+    <div class="stat"><b>Free</b><small>POS Displays</small></div>
+  </div>
+  <h2>Apply Below</h2>
+  <p>Tell us about your business and our dealer team will follow up within two business days.</p>
+  <div class="form-card">
+    <form class="form-grid" id="dealerForm">
+      <div class="field"><label for="dBiz">Business Name</label><input id="dBiz" required></div>
+      <div class="field"><label for="dType">Business Type</label><input id="dType" placeholder="Body shop, retailer, distributor..." required></div>
+      <div class="field"><label for="dName">Contact Name</label><input id="dName" required></div>
+      <div class="field"><label for="dEmail">Email</label><input id="dEmail" type="email" required></div>
+      <div class="field full"><label for="dMsg">Tell us about your business</label><textarea id="dMsg"></textarea></div>
+      <div class="full"><button class="btn btn-red" type="submit">Submit Application</button>
+        <div class="form-ok" id="dealerOk">Application received — our dealer team will reach out within two business days.</div></div>
+    </form>
+  </div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shopify.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.getElementById("dealerForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  document.getElementById("dealerOk").style.display="block";
+  e.target.reset();
+});
+</script>
+</body>
+</html>

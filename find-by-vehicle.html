@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Parts by Vehicle — Cowles Custom</title>
+<meta name="description" content="Select your year, make and model to find trim and molding that fits your vehicle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="vehicle">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Find by Vehicle</div>
+    <h1>Find Parts for Your Vehicle</h1>
+    <p class="sub">Select your year, make, and model and we'll show you every part that fits.</p>
+  </div>
+</section>
+<section class="finder">
+  <div class="wrap">
+    <div class="finder-box">
+      <form class="finder-row" id="vehicleForm">
+        <div class="field sel"><label for="fYear">Year</label><select id="fYear"><option value="">Select Year</option></select></div>
+        <div class="field sel"><label for="fMake">Make</label><select id="fMake" disabled><option value="">Select Make</option></select></div>
+        <div class="field sel"><label for="fModel">Model</label><select id="fModel" disabled><option value="">Select Model</option></select></div>
+        <div class="field sel"><label for="fTrim">Trim</label><select id="fTrim" disabled><option value="">Select Trim</option></select></div>
+        <button class="btn btn-red" type="submit">Find Parts <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="finder-results" id="finderResults">
+        <p class="fr-note" id="frNote"></p>
+        <div class="prod-grid" id="frGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+      </div>
+    </div>
+    <div style="padding:26px 0 60px">
+      <p style="color:var(--dim);font-size:13px;max-width:640px">Most Cowles Custom products are universal cut-to-fit: one roll adapts to virtually any vehicle. Vehicle selection helps us filter out truck-only and RV-only products and recommend the right lengths and profiles for your build.</p>
+    </div>
+  </div>
+</section>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shopify.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const fYear=document.getElementById("fYear"),fMake=document.getElementById("fMake"),
+      fModel=document.getElementById("fModel"),fTrim=document.getElementById("fTrim");
+function reset(sel,label){sel.innerHTML="";sel.add(new Option(label,""));}
+VEHICLES.years.forEach(y=>fYear.add(new Option(y,y)));
+function fillMakes(){reset(fMake,"Select Make");Object.keys(VEHICLES.makes).forEach(m=>fMake.add(new Option(m,m)));fMake.disabled=false;}
+function fillModels(){reset(fModel,"Select Model");(VEHICLES.makes[fMake.value]||[]).forEach(m=>fModel.add(new Option(m,m)));fModel.disabled=false;}
+function fillTrims(){reset(fTrim,"Select Trim");VEHICLES.trims.forEach(t=>fTrim.add(new Option(t,t)));fTrim.disabled=false;}
+fYear.addEventListener("change",()=>{reset(fMake,"Select Make");reset(fModel,"Select Model");reset(fTrim,"Select Trim");
+  if(fYear.value)fillMakes();else fMake.disabled=fModel.disabled=fTrim.disabled=true;});
+fMake.addEventListener("change",()=>{reset(fModel,"Select Model");reset(fTrim,"Select Trim");
+  if(fMake.value)fillModels();else fModel.disabled=fTrim.disabled=true;});
+fModel.addEventListener("change",()=>{reset(fTrim,"Select Trim");if(fModel.value)fillTrims();else fTrim.disabled=true;});
+
+function showResults(){
+  const truck=VEHICLES.trucks.includes(fModel.value);
+  let matches=PRODUCTS.filter(p=>p.fit!=="rv");
+  if(!truck)matches=matches.filter(p=>p.fit!=="truck");
+  document.getElementById("frNote").innerHTML=
+    `Showing <b>${matches.length} parts</b> that fit your <b>${fYear.value} ${fMake.value} ${fModel.value}${fTrim.value?" "+fTrim.value:""}</b> — universal cut-to-fit sizing.`;
+  document.getElementById("frGrid").innerHTML=matches.map(prodCard).join("");
+  document.getElementById("finderResults").classList.add("open");
+}
+document.getElementById("vehicleForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!fYear.value||!fMake.value||!fModel.value){toast("Select at least a year, make, and model.");return;}
+  showResults();
+});
+/* pre-fill from homepage handoff (?year=&make=&model=&trim=) */
+if(qs("year")&&qs("make")&&qs("model")){
+  fYear.value=qs("year");fillMakes();fMake.value=qs("make");fillModels();fModel.value=qs("model");fillTrims();
+  if(qs("trim"))fTrim.value=qs("trim");
+  showResults();
+}
+</script>
+</body>
+</html>

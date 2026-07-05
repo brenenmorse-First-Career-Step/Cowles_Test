@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installation Resources — Cowles Custom</title>
+<meta name="description" content="How-to videos and printable installation guides for Cowles Custom trim and molding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="resources">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Resources</div>
+    <h1>Installation Resources</h1>
+    <p class="sub">Videos and step-by-step guides so your install comes out looking factory — the first time.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="res-page-grid" id="vidGrid"></div>
+  <div class="guide-list">
+    <div class="sec-head"><h2>Printable Guides</h2></div>
+    <div id="guideList"></div>
+    <p style="color:var(--dim);font-size:12.5px;margin-top:14px">PDF guides coming soon — replace these links with your uploaded PDFs (see README).</p>
+  </div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shopify.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.getElementById("vidGrid").innerHTML=VIDEOS.map(v=>`
+  <a class="vid" href="#">
+    <div class="vthumb">${art(v.art)}
+      <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+      <span class="dur">${v.d}</span>
+    </div>
+    <div class="vbody"><b>${v.t}</b><small>${v.s}</small></div>
+  </a>`).join("");
+const GUIDES=[
+  ["Body Side Molding Install Guide","Surface prep, alignment, and end-cap finishing","8 pages"],
+  ["Door Edge Guard Fitting Guide","Measuring, trimming, and seating the U-channel","4 pages"],
+  ["Wheel Well Molding Guide","Arch measurement and adhesive + screw mounting","6 pages"],
+  ["RV Trim Replacement Guide","Removing old trim and installing screw-channel molding","10 pages"],
+  ["Adhesive Prep Best Practices","Temperature, primers, and cure times for 3M™ tape","3 pages"]];
+document.getElementById("guideList").innerHTML=GUIDES.map(g=>`
+  <a class="guide" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+    <div><b>${g[0]}</b><small>${g[1]} · ${g[2]}</small></div>
+    <span class="dl">Download PDF</span>
+  </a>`).join("");
+</script>
+</body>
+</html>

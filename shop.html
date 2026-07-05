@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All Products — Cowles Custom</title>
+<meta name="description" content="Browse body side molding, door edge guards, wheel well molding, interior trim, RV trim and specialty products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Shop</div>
+    <h1>Shop All Products</h1>
+    <p class="sub">Precision-engineered trim and molding — cut-to-fit, DIY-friendly, and made in the USA.</p>
+  </div>
+</section>
+<div class="wrap shop-layout">
+  <aside class="filters" aria-label="Filters">
+    <div class="filter-group">
+      <h4>Search</h4>
+      <div class="field"><input id="shopSearch" type="search" placeholder="Name, SKU, keyword..."></div>
+    </div>
+    <div class="filter-group">
+      <h4>Category</h4>
+      <div id="catFilters"></div>
+    </div>
+    <div class="filter-group">
+      <h4>Price</h4>
+      <label class="fcheck"><input type="radio" name="price" value="" checked> All prices</label>
+      <label class="fcheck"><input type="radio" name="price" value="0-25"> Under $25</label>
+      <label class="fcheck"><input type="radio" name="price" value="25-45"> $25 – $45</label>
+      <label class="fcheck"><input type="radio" name="price" value="45-999"> $45 and up</label>
+    </div>
+  </aside>
+  <div>
+    <div class="shop-toolbar">
+      <span class="count" id="shopCount"></span>
+      <select id="shopSort" aria-label="Sort products">
+        <option value="featured">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="prod-grid cols3" id="shopGrid"></div>
+  </div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shopify.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+const catBox=document.getElementById("catFilters");
+catBox.innerHTML=CATEGORIES.map(c=>`<label class="fcheck"><input type="checkbox" value="${c.id}"> ${c.name}</label>`).join("");
+const startCat=qs("cat"); if(startCat){const cb=catBox.querySelector(`input[value="${startCat}"]`); if(cb)cb.checked=true;}
+const shopSearch=document.getElementById("shopSearch"); shopSearch.value=qs("q");
+
+function currentList(){
+  let list=[...PRODUCTS];
+  const q=shopSearch.value.trim();
+  if(q) list=searchProducts(q);
+  const cats=[...catBox.querySelectorAll("input:checked")].map(i=>i.value);
+  if(cats.length) list=list.filter(p=>cats.includes(p.cat));
+  const pr=document.querySelector('input[name="price"]:checked').value;
+  if(pr){const [lo,hi]=pr.split("-").map(Number); list=list.filter(p=>p.price>=lo&&p.price<=hi);}
+  const sort=document.getElementById("shopSort").value;
+  if(sort==="price-asc")list.sort((a,b)=>a.price-b.price);
+  if(sort==="price-desc")list.sort((a,b)=>b.price-a.price);
+  if(sort==="rating")list.sort((a,b)=>b.rating-a.rating||b.reviews-a.reviews);
+  if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+function render(){
+  const list=currentList();
+  document.getElementById("shopGrid").innerHTML=list.length
+    ? list.map(prodCard).join("")
+    : '<div class="no-results">No products match those filters. Try clearing a filter or searching "molding".</div>';
+  document.getElementById("shopCount").textContent=list.length+" product"+(list.length===1?"":"s");
+}
+document.addEventListener("input",e=>{if(e.target.closest(".shop-layout"))render();});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Cowles Custom</title>
+<meta name="description" content="Get in touch with the Cowles Custom team for order help and fitment questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Saira+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / Contact</div>
+    <h1>Contact Us</h1>
+    <p class="sub">Fitment questions, order help, or anything else — we're here.</p>
+  </div>
+</section>
+<div class="wrap content">
+  <div class="stat-row">
+    <div class="stat"><b style="font-size:20px">1-800-123-COWLES</b><small>Mon–Fri, 9am–5pm ET</small></div>
+    <div class="stat"><b style="font-size:20px">support@cowlescustom.com</b><small>Email Support</small></div>
+    <div class="stat"><b style="font-size:20px">Upper Sandusky, OH</b><small>Made in the USA</small></div>
+  </div>
+  <div class="form-card">
+    <form class="form-grid" id="contactForm">
+      <div class="field"><label for="cName">Name</label><input id="cName" required></div>
+      <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required></div>
+      <div class="field full"><label for="cSubj">Subject</label><input id="cSubj" placeholder="Order help, fitment question, returns..."></div>
+      <div class="field full"><label for="cMsg">Message</label><textarea id="cMsg" required></textarea></div>
+      <div class="full"><button class="btn btn-red" type="submit">Send Message</button>
+        <div class="form-ok" id="contactOk">Message sent — we'll get back to you within one business day.</div></div>
+    </form>
+  </div>
+  <p style="margin-top:16px;font-size:12.5px;color:var(--dim)">Note: this form is a front-end demo. Hook it to a form service (Formspree, Basin) or your Shopify contact page — see the README for a 5-minute setup.</p>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/shopify.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.getElementById("contactForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  document.getElementById("contactOk").style.display="block";
+  e.target.reset();
+});
+</script>
+</body>
+</html>
